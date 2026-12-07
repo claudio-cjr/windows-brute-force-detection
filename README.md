@@ -1,76 +1,124 @@
-\# Windows Brute Force Detection Lab
+﻿# Windows Brute Force Detection Lab
 
 
 
-\## Overview
+## Overview
 
 
 
-This project demonstrates the detection and investigation of Windows authentication attacks using Wazuh SIEM.
+This project demonstrates the detection and investigation of repeated Windows authentication failures using Wazuh SIEM.
 
 
 
-The lab focuses on identifying repeated failed login attempts, analyzing Windows Security Events, and developing custom detection rules.
+A custom correlation rule was created and validated through a controlled authentication test in a local lab environment.
 
 
 
-\## Objectives
+## Objectives
 
 
 
-\- Monitor Windows authentication events.
+- Monitor Windows authentication events.
 
-\- Identify failed login attempts (Event ID 4625).
+- Identify failed logon attempts using Windows Security Event ID `4625`.
 
-\- Investigate potential brute force activity.
+- Correlate repeated authentication failures for the same account.
 
-\- Develop custom Wazuh detection rules.
+- Create and validate a custom Wazuh detection rule.
 
-\- Map findings to MITRE ATT\&CK.
+- Map the detection to MITRE ATT&CK.
 
-
-
-\## Environment
+- Document the investigation and preserve supporting evidence.
 
 
 
-\- Windows endpoint
-
-\- Ubuntu Server
-
-\- Wazuh SIEM
-
-\- Sysmon
-
-\- Windows Security Event Logs
+## Lab Environment
 
 
 
-\## Attack Simulation
+- Windows endpoint: `UAI-ARK358389`
+
+- Ubuntu Server running Wazuh SIEM
+
+- Wazuh Windows agent
+
+- Windows Security Event Logs
+
+- Sysmon
 
 
 
-Controlled authentication failure scenarios will be generated in a local lab environment.
+## Detection Logic
 
 
 
-\## Investigation
+The custom Wazuh rule `100100` detects repeated authentication failures:
 
 
 
-The investigation will include event analysis, detection logic, evidence collection, and incident documentation.
+| Setting | Value |
+
+|---|---|
+
+| Rule ID | `100100` |
+
+| Alert level | `10` |
+
+| Frequency | 5 events |
+
+| Time window | 120 seconds |
+
+| Correlation field | Target username |
+
+| Base rule | `60122` |
+
+| Windows Event ID | `4625` |
+
+| MITRE ATT&CK | `T1110 â€“ Brute Force` |
 
 
 
-\## Status
+## Validation
 
 
 
-Project under development.
+A controlled test was performed using the local lab account `soc_lab`.
 
 
 
-\## Author
+Five failed authentication attempts were generated within the configured time window. Wazuh successfully triggered the custom rule `100100`.
+
+
+
+The resulting alert confirmed that the correlation rule was working as expected.
+
+
+
+## Evidence
+
+
+
+- `screenshots/03-brute-force-detection-alert.png`
+
+- `docs/investigation-report.md`
+
+- `rules/local_rules.xml`
+
+
+
+## Conclusion
+
+
+
+This lab demonstrates Windows authentication monitoring, event collection, custom rule development, event correlation, and brute force detection using Wazuh.
+
+
+
+The detection was validated in a controlled environment and documented as a practical SOC / Blue Team exercise.
+
+
+
+## Author
 
 
 
@@ -79,4 +127,5 @@ Claudio Junior
 
 
 Blue Team | SOC | Cybersecurity
+
 
